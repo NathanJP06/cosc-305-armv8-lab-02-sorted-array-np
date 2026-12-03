@@ -3,6 +3,7 @@
 .global delete
 .type delete, %function
 delete:
+    // Save arguments and the return address across helper calls.
     sub sp, sp, #48
     stp x19, x20, [sp, #0]
     stp x21, x22, [sp, #16]
@@ -12,6 +13,7 @@ delete:
     mov x20, x1
     mov x21, x2
 
+    // Find the position and require an exact value match.
     mov x2, x21
     bl find_position
     mov x22, x0

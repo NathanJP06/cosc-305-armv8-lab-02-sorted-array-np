@@ -3,6 +3,7 @@
 .global insert
 .type insert, %function
 insert:
+    // Save arguments and the return address across helper calls.
     sub sp, sp, #64
     stp x19, x20, [sp, #0]
     stp x21, x22, [sp, #16]
@@ -14,6 +15,7 @@ insert:
     mov x21, x2
     mov x22, x3
 
+    // Find the insertion position, then check duplicate and capacity cases.
     mov x2, x22
     bl find_position
     mov x23, x0

@@ -3,6 +3,7 @@
 .global find_position
 .type find_position, %function
 find_position:
+    // Search from index 0 until the first value is not less than the target.
     mov x3, #0
 .Lfind_loop:
     cmp x3, x1

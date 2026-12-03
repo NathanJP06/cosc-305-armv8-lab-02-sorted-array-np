@@ -3,6 +3,7 @@
 .global shift_right
 .type shift_right, %function
 shift_right:
+    // Copy backward so each source value is read before it is overwritten.
     cmp x1, x2
     b.ge .Lshift_right_done
 

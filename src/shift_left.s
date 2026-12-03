@@ -3,6 +3,7 @@
 .global shift_left
 .type shift_left, %function
 shift_left:
+    // Copy forward to close the deleted slot.
     cmp x1, x2
     b.ge .Lshift_left_done
 

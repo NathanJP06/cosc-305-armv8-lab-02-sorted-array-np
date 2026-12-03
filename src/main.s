@@ -3,6 +3,7 @@
 .global main
 .type main, %function
 main:
+    // Preserve registers while running the demo insert and delete.
     sub sp, sp, #32
     stp x19, x20, [sp, #0]
     stp x29, x30, [sp, #16]
